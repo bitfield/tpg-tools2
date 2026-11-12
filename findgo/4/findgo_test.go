@@ -12,7 +12,12 @@ import (
 
 func TestFilesCorrectlyListsFilesInTree(t *testing.T) {
 	t.Parallel()
-	fsys := os.DirFS("testdata/tree")
+	root, err := os.OpenRoot("testdata/tree")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer root.Close()
+	fsys := root.FS()
 	want := []string{
 		"file.go",
 		"subfolder/subfolder.go",
@@ -64,7 +69,12 @@ func TestFilesCorrectlyListsFilesInZIPArchive(t *testing.T) {
 }
 
 func BenchmarkFilesOnDisk(b *testing.B) {
-	fsys := os.DirFS("testdata/tree")
+	root, err := os.OpenRoot("testdata/tree")
+	if err != nil {
+		b.Fatal(err)
+	}
+	defer root.Close()
+	fsys := root.FS()
 	for b.Loop() {
 		_ = findgo.Files(fsys)
 	}

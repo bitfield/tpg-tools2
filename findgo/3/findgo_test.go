@@ -15,7 +15,10 @@ func TestFilesCorrectlyListsFilesInTree(t *testing.T) {
 		"subfolder2/another.go",
 		"subfolder2/file.go",
 	}
-	got := findgo.Files("testdata/tree")
+	got, err := findgo.Files("testdata/tree")
+	if err != nil {
+		t.Fatal(err)
+	}
 	if !cmp.Equal(want, got) {
 		t.Error(cmp.Diff(want, got))
 	}

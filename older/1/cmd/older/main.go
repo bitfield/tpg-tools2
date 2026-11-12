@@ -25,7 +25,13 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	fsys := os.DirFS(".")
+	root, err := os.OpenRoot(".")
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	defer root.Close()
+	fsys := root.FS()
 	paths := older.Files(fsys, age)
 	for _, p := range paths {
 		fmt.Println(p)

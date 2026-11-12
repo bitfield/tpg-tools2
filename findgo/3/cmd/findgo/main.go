@@ -8,7 +8,11 @@ import (
 )
 
 func main() {
-	paths := findgo.Files(os.Args[1])
+	paths, err := findgo.Files(os.Args[1])
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 	for _, p := range paths {
 		fmt.Println(p)
 	}

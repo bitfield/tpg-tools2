@@ -52,6 +52,7 @@ func NewCounter(opts ...option) (*counter, error) {
 func (c *counter) Lines() int {
 	lines := 0
 	input := bufio.NewScanner(c.input)
+	input.Buffer(make([]byte, 4 * 1024), 128 * 1024)
 	for input.Scan() {
 		lines++
 	}
