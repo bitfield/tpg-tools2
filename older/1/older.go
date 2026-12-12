@@ -7,7 +7,7 @@ import (
 
 func Files(fsys fs.FS, age time.Duration) (paths []string) {
 	threshold := time.Now().Add(-age)
-	fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, err error) error {
+	fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, e error) error {
 		info, err := d.Info()
 		if err != nil || info.IsDir() {
 			return nil // skip

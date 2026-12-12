@@ -32,11 +32,11 @@ var pmsetOutput = regexp.MustCompile("([0-9]+)%")
 func ParsePmsetOutput(text string) (Status, error) {
 	matches := pmsetOutput.FindStringSubmatch(text)
 	if len(matches) < 2 {
-		return Status{}, fmt.Errorf("failed to parse pmset output: %q", text)
+		return Status{}, fmt.Errorf("parse error: %q", text)
 	}
 	charge, err := strconv.Atoi(matches[1])
 	if err != nil {
-		return Status{}, fmt.Errorf("failed to parse charge percentage: %q", matches[1])
+		return Status{}, err
 	}
 	return Status{
 		ChargePercent: charge,

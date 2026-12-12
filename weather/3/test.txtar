@@ -1,4 +1,4 @@
 ! exec go run ./cmd/weather/main.go London,UK
-stderr 'Please set the environment variable OPENWEATHERMAP_API_KEY'
+stderr 'Please set OPENWEATHERMAP_API_KEY'
 
 exec go test

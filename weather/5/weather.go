@@ -32,16 +32,16 @@ func ParseResponse(data []byte) (Conditions, error) {
 	var resp OWMResponse
 	err := json.Unmarshal(data, &resp)
 	if err != nil {
-		return Conditions{}, fmt.Errorf("invalid API response %s: %w", data, err)
+		return Conditions{}, fmt.Errorf("invalid API response %q: %w", data, err)
 	}
 	if len(resp.Weather) < 1 {
-		return Conditions{}, fmt.Errorf("invalid API response %s: want at least one Weather element", data)
+		return Conditions{}, fmt.Errorf("no Weather element: %q", data)
 	}
-	conditions := Conditions{
+	cond := Conditions{
 		Summary:     resp.Weather[0].Main,
 		Temperature: Temperature(resp.Main.Temp),
 	}
-	return conditions, nil
+	return cond, nil
 }
 
 type Client struct {
@@ -70,26 +70,26 @@ func (c *Client) GetWeather(location string) (Conditions, error) {
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return Conditions{}, fmt.Errorf("unexpected response status %q", resp.Status)
+		return Conditions{}, fmt.Errorf("unexpected status %q", resp.Status)
 	}
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return Conditions{}, err
 	}
-	conditions, err := ParseResponse(data)
+	cond, err := ParseResponse(data)
 	if err != nil {
 		return Conditions{}, fmt.Errorf("invalid API response %s: %w", data, err)
 	}
-	return conditions, nil
+	return cond, nil
 }
 
 func Get(location, key string) (Conditions, error) {
 	c := NewClient(key)
-	conditions, err := c.GetWeather(location)
+	cond, err := c.GetWeather(location)
 	if err != nil {
 		return Conditions{}, err
 	}
-	return conditions, nil
+	return cond, nil
 }
 
 const Usage = `Usage: weather LOCATION
@@ -103,14 +103,14 @@ func Main() {
 	}
 	key := os.Getenv("OPENWEATHERMAP_API_KEY")
 	if key == "" {
-		fmt.Fprintln(os.Stderr, "Please set the environment variable OPENWEATHERMAP_API_KEY.")
+		fmt.Fprintln(os.Stderr, "Please set OPENWEATHERMAP_API_KEY.")
 		os.Exit(1)
 	}
 	location := os.Args[1]
-	conditions, err := Get(location, key)
+	cond, err := Get(location, key)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	fmt.Printf("%s %.1fºC\n", conditions.Summary, conditions.Temperature.Celsius())
+	fmt.Printf("%s %.1fºC\n", cond.Summary, cond.Temperature.Celsius())
 }

@@ -6,7 +6,7 @@ import (
 )
 
 func Files(fsys fs.FS) (paths []string) {
-	fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, err error) error {
+	fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, e error) error {
 		if filepath.Ext(p) == ".go" {
 			paths = append(paths, p)
 		}

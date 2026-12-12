@@ -24,12 +24,12 @@ func ParseResponse(data []byte) (Conditions, error) {
 		return Conditions{}, fmt.Errorf("invalid API response %q: %w", data, err)
 	}
 	if len(resp.Weather) < 1 {
-		return Conditions{}, fmt.Errorf("invalid API response %q: want at least one Weather element", data)
+		return Conditions{}, fmt.Errorf("no Weather element: %q", data)
 	}
-	conditions := Conditions{
+	cond := Conditions{
 		Summary: resp.Weather[0].Main,
 	}
-	return conditions, nil
+	return cond, nil
 }
 
 func FormatURL(baseURL, location, key string) string {

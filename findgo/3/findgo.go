@@ -13,7 +13,7 @@ func Files(path string) (paths []string, err error) {
 	}
 	defer root.Close()
 	fsys := root.FS()
-	fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, err error) error {
+	fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, e error) error {
 		if filepath.Ext(p) == ".go" {
 			paths = append(paths, p)
 		}

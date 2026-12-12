@@ -36,7 +36,7 @@ func TestStdoutPrintsNothingOnError(t *testing.T) {
 	p.Stdout()
 	got := buf.String()
 	if got != "" {
-		t.Errorf("want no output from Stdout after error, but got %q", got)
+		t.Errorf("want no output on error, but got %q", got)
 	}
 }
 
@@ -83,7 +83,7 @@ func TestStringReturnsErrorWhenPipeErrorSet(t *testing.T) {
 	p.Error = errors.New("oh no")
 	_, err := p.String()
 	if err == nil {
-		t.Error("want error from String when pipeline has error, but got nil")
+		t.Error("want pipeline error, got nil")
 	}
 }
 
@@ -110,11 +110,11 @@ func TestColumnProducesNothingWhenPipeErrorSet(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(data) > 0 {
-		t.Errorf("want no output from Column after error, but got %q", data)
+		t.Errorf("want no output on error, but got %q", data)
 	}
 }
 
-func TestColumnSetsErrorAndProducesNothingGivenInvalidArg(t *testing.T) {
+func TestColumnGivesErrorAndNoOutputForInvalidArg(t *testing.T) {
 	t.Parallel()
 	p := pipeline.FromString("1 2 3\n1 2 3\n1 2 3\n")
 	p.Column(-1)
@@ -126,6 +126,6 @@ func TestColumnSetsErrorAndProducesNothingGivenInvalidArg(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(data) > 0 {
-		t.Errorf("want no output from Column with invalid col, but got %q", data)
+		t.Errorf("want no output with invalid col, but got %q", data)
 	}
 }
